@@ -8,7 +8,8 @@ import qs.Commons as Commons
 
 // One monitor's Notification Center sheet. The surface covers the whole
 // screen while open, so a click anywhere outside the sheet closes it; the
-// sheet itself slides in from the right edge.
+// sheet itself slides in from the right edge and fills the full height of the
+// screen, flush against the top, right, and bottom edges.
 PanelWindow {
   id: sheet
 
@@ -32,7 +33,6 @@ PanelWindow {
 
   readonly property real fs: Style.fontScale
   readonly property int sheetWidth: Math.round(380 * fs)
-  readonly property int margin: Math.round(10 * fs)
   readonly property int pad: Math.round(14 * fs)
   // The same corner as the windows (Hyprland decoration:rounding).
   readonly property int radius: Style.cornerRadius
@@ -64,9 +64,7 @@ PanelWindow {
     width: sheet.sheetWidth
     anchors.top: parent.top
     anchors.bottom: parent.bottom
-    anchors.topMargin: sheet.margin + Math.round(26 * sheet.fs)
-    anchors.bottomMargin: sheet.margin
-    x: parent.width - sheet.margin - width + (1 - sheet.progress) * (width + sheet.margin * 2)
+    x: parent.width - width + (1 - sheet.progress) * width
     opacity: sheet.progress
 
     // Swallow clicks on the sheet's own background.
@@ -80,9 +78,27 @@ PanelWindow {
     // highlight line, the way Apple's glass catches light on its edge.
     GlassSurface {
       anchors.fill: parent
-      radius: sheet.radius
+      // Square, so no screen shows through at the corners.
+      radius: 0
       tint: 0.42
+      // No rim on the screen edges; the left border below is the only edge.
+      rim: 0
       enabled: sheet.st ? sheet.st.glass : false
+    }
+
+    // The one visible edge: the rim light, down the left side only, so the
+    // sheet reads as part of the screen edging in.
+    Rectangle {
+      anchors.left: parent.left
+      anchors.top: parent.top
+      anchors.bottom: parent.bottom
+      width: 1
+      gradient: Gradient {
+        GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.55) }
+        GradientStop { position: 0.12; color: Qt.rgba(1, 1, 1, 0.22) }
+        GradientStop { position: 0.6; color: Qt.rgba(1, 1, 1, 0.08) }
+        GradientStop { position: 1.0; color: Qt.rgba(1, 1, 1, 0.20) }
+      }
     }
 
     // ── Header ─────────────────────────────────────────────────────────────
