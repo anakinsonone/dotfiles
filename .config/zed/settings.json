@@ -1,0 +1,62 @@
+{
+  "cli_default_open_behavior": "existing_window",
+  "relative_line_numbers": "enabled",
+  "diff_view_style": "split",
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "effort": "medium"
+      },
+      "type": "registry"
+    },
+    "antigravity-acp": {
+      "default_config_options": {
+        "thinking_level": "medium",
+        "model": "gemini-3.8-flash"
+      },
+      "type": "registry"
+    },
+    "opencode": {
+      "type": "registry",
+    },
+  },
+  "icon_theme": "Material Icon Theme",
+  "ui_font_family": "Iosevka Nerd Font Mono",
+  "agent": {
+    "tool_permissions": {
+      "tools": {
+        "terminal": {
+          "always_allow": [
+            {
+              "pattern": "^cat\\b",
+            },
+            {
+              "pattern": "^ls\\b",
+            },
+            {
+              "pattern": "^cd\\b",
+            },
+          ],
+        },
+      },
+    },
+    "default_model": {
+      "provider": "zed.dev",
+      "model": "gemini-3-pro-preview",
+      "enable_thinking": false,
+    },
+    "dock": "left",
+    "favorite_models": [],
+    "model_parameters": [],
+  },
+  "collaboration_panel": { "dock": "right", "default_width": 400 },
+  "outline_panel": { "dock": "right", "default_width": 400 },
+  "git_panel": { "group_by": "staging",
+                 "tree_view": true, "dock": "right", "default_width": 400 },
+  "project_panel": { "dock": "right", "default_width": 400 },
+  "buffer_font_family": "Iosevka Nerd Font Mono",
+  "vim_mode": true,
+  "ui_font_size": 15,
+  "buffer_font_size": 15,
+  "theme": "Omarchy",
+}
