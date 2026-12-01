@@ -88,8 +88,6 @@ alias warps="warp-cli status"
 alias warpc="warp-cli connect"
 alias warpdc="warp-cli disconnect"
 
-alias work="pomodoro 'work'"
-alias br="pomodoro 'break'"
 
 alias logout="loginctl terminate-user $USER"
 
