@@ -1,74 +1,74 @@
-require("nvchad.mappings")
+require "nvchad.mappings"
 
 -- add yours here
 
 local map = vim.keymap.set
 
 local function compile_and_run_c()
-	-- Get the full path of the current buffer
-	local current_file = vim.fn.expand("%:p")
-	local directory_path = vim.fn.expand("%:p:h")
-	local file_name = vim.fn.expand("%:t:r") -- Extract file name without extension
+  -- Get the full path of the current buffer
+  local current_file = vim.fn.expand "%:p"
+  local directory_path = vim.fn.expand "%:p:h"
+  local file_name = vim.fn.expand "%:t:r" -- Extract file name without extension
 
-	-- Compile the C program
-	local compile_command = "gcc " .. current_file .. " -o " .. directory_path .. "/" .. file_name
-	os.execute(compile_command)
+  -- Compile the C program
+  local compile_command = "gcc " .. current_file .. " -o " .. directory_path .. "/" .. file_name
+  os.execute(compile_command)
 
-	-- Run the compiled program with input from input.txt and output to output.txt
-	local run_command = directory_path
-		.. "/"
-		.. file_name
-		.. " < "
-		.. directory_path
-		.. "/input.txt > "
-		.. directory_path
-		.. "/output.txt"
-	os.execute(run_command)
+  -- Run the compiled program with input from input.txt and output to output.txt
+  local run_command = directory_path
+    .. "/"
+    .. file_name
+    .. " < "
+    .. directory_path
+    .. "/input.txt > "
+    .. directory_path
+    .. "/output.txt"
+  os.execute(run_command)
 end
 
 local function compile_and_run_cpp()
-	-- Get the full path of the current buffer
-	local current_file = vim.fn.expand("%:p")
-	local directory_path = vim.fn.expand("%:p:h")
-	local file_name = vim.fn.expand("%:t:r") -- Extract file name without extension
+  -- Get the full path of the current buffer
+  local current_file = vim.fn.expand "%:p"
+  local directory_path = vim.fn.expand "%:p:h"
+  local file_name = vim.fn.expand "%:t:r" -- Extract file name without extension
 
-	-- Compile the C++ program
-	local compile_command = "g++ " .. current_file .. " -o " .. directory_path .. "/" .. file_name
-	os.execute(compile_command)
+  -- Compile the C++ program
+  local compile_command = "g++ " .. current_file .. " -o " .. directory_path .. "/" .. file_name
+  os.execute(compile_command)
 
-	-- Run the compiled program with input from input.txt and output to output.txt
-	local run_command = directory_path
-		.. "/"
-		.. file_name
-		.. " < "
-		.. directory_path
-		.. "/input.txt > "
-		.. directory_path
-		.. "/output.txt"
-	os.execute(run_command)
+  -- Run the compiled program with input from input.txt and output to output.txt
+  local run_command = directory_path
+    .. "/"
+    .. file_name
+    .. " < "
+    .. directory_path
+    .. "/input.txt > "
+    .. directory_path
+    .. "/output.txt"
+  os.execute(run_command)
 end
 
 local function compile_and_run_java()
-	-- Get the full path of the current buffer
-	local current_file = vim.fn.expand("%:p")
-	local directory_path = vim.fn.expand("%:p:h")
-	local file_name = vim.fn.expand("%:t:r") -- Extract file name without extension
+  -- Get the full path of the current buffer
+  local current_file = vim.fn.expand "%:p"
+  local directory_path = vim.fn.expand "%:p:h"
+  local file_name = vim.fn.expand "%:t:r" -- Extract file name without extension
 
-	-- Compile the Java program
-	local compile_command = "javac " .. current_file
-	os.execute(compile_command)
+  -- Compile the Java program
+  local compile_command = "javac " .. current_file
+  os.execute(compile_command)
 
-	-- Run the compiled program with input from input.txt and output to output.txt
-	local run_command = "java -classpath "
-		.. directory_path
-		.. " "
-		.. file_name
-		.. " < "
-		.. directory_path
-		.. "/input.txt > "
-		.. directory_path
-		.. "/output.txt"
-	os.execute(run_command)
+  -- Run the compiled program with input from input.txt and output to output.txt
+  local run_command = "java -classpath "
+    .. directory_path
+    .. " "
+    .. file_name
+    .. " < "
+    .. directory_path
+    .. "/input.txt > "
+    .. directory_path
+    .. "/output.txt"
+  os.execute(run_command)
 end
 
 -- normal mode
@@ -98,44 +98,44 @@ map("n", "<leader>dr", "<cmd> DapContinue <CR>", { desc = "Run or continue the d
 
 -- floating diagnostics
 map("n", "[d", function()
-	vim.diagnostic.goto_prev({ float = { border = "rounded" } })
+  vim.diagnostic.jump { count = -1, float = true }
 end, { desc = "Go to previous diagnostic" })
 map("n", "]d", function()
-	vim.diagnostic.goto_next({ float = { border = "rounded" } })
+  vim.diagnostic.jump { count = 1, float = true }
 end, { desc = "Go to previous diagnostic" })
 
 -- navigate hunks
 map("n", "[c", function()
-	if vim.wo.diff then
-		return "[c"
-	end
-	vim.schedule(function()
-		require("gitsigns").prev_hunk()
-	end)
-	return "<Ignore>"
+  if vim.wo.diff then
+    return "[c"
+  end
+  vim.schedule(function()
+    require("gitsigns").prev_hunk()
+  end)
+  return "<Ignore>"
 end, { desc = "Jump to previous hunk" })
 map("n", "]c", function()
-	if vim.wo.diff then
-		return "]c"
-	end
-	vim.schedule(function()
-		require("gitsigns").next_hunk()
-	end)
-	return "<Ignore>"
+  if vim.wo.diff then
+    return "]c"
+  end
+  vim.schedule(function()
+    require("gitsigns").next_hunk()
+  end)
+  return "<Ignore>"
 end, { desc = "Jump to next hunk" })
 
 -- git actions
 map("n", "<leader>rh", function()
-	require("gitsigns").reset_hunk()
+  require("gitsigns").reset_hunk()
 end, { desc = "Reset hunk" })
 map("n", "<leader>ph", function()
-	require("gitsigns").preview_hunk()
+  require("gitsigns").preview_hunk()
 end, { desc = "Preview Hunk" })
 map("n", "<leader>gb", function()
-	package.loaded.gitsigns.blame_line()
+  package.loaded.gitsigns.toggle_current_line_blame()
 end, { desc = "Blame line" })
 map("n", "<leader>td", function()
-	require("gitsigns").toggle_deleted()
+  require("gitsigns").toggle_deleted()
 end, { desc = "Toggle deleted" })
 
 -- noice
@@ -150,3 +150,14 @@ map("n", ">", "<cmd>vertical resize +5<cr>", { desc = "Increase Window width" })
 map("n", "<", "<cmd>vertical resize -5<cr>", { desc = "Decrease Window width" })
 map("n", "+", "<cmd>horizontal resize +2<cr>", { desc = "Increase Window Height" })
 map("n", "-", "<cmd>horizontal resize -2<cr>", { desc = "Decrease Window Height" })
+
+map("n", "<leader>fm", function()
+  require("conform").format()
+end, { desc = "Format File" })
+
+-- map("n", "<leader>dt", function()
+--   require("gitsigns").diffthis "~"
+-- end, "view git diff in split windows")
+map("n", "<leader>dT", "<cmd>diffoff<cr>", { desc = "Turn off Diff Mode" })
+map("n", "<leader>dt", require("gitsigns").diffthis, { desc = "GitSigns Diff This" })
+map("n", "<leader>gs", require("telescope.builtin").git_status, { desc = "Telescope Git Status" })

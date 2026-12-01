@@ -57,16 +57,14 @@ alias commit='git commit -m'
 alias fetch='git fetch'
 alias pull='git pull origin'
 alias push='git push origin'
-alias stat='git status'  # 'status' is protected name so using 'stat' instead
+# alias stat='git status'  # 'status' is protected name so using 'stat' instead
 alias tag='git tag'
 alias newtag='git tag -a'
+alias switch='git switch'
 
 #neovim
 alias vim='nvim'
 alias vi='nvim'
-alias kvim='NVIM_APPNAME=kickstart nvim'
-alias svim='NVIM_APPNAME=nvim-spacevim nvim'
-alias cvim='NVIM_APPNAME=nvchad nvim'
 
 # taskbook
 # alias tb='taskbook'
@@ -90,4 +88,24 @@ alias warps="warp-cli status"
 alias warpc="warp-cli connect"
 alias warpdc="warp-cli disconnect"
 
+alias work="pomodoro 'work'"
+alias br="pomodoro 'break'"
+
 alias logout="loginctl terminate-user $USER"
+
+# fan on/off
+alias fanon="printf '\x80' | sudo dd of=/sys/kernel/debug/ec/ec0/io bs=1 seek=152 count=1 conv=notrunc"
+alias fanoff="printf '\x00' | sudo dd of=/sys/kernel/debug/ec/ec0/io bs=1 seek=152 count=1 conv=notrunc"
+
+alias cat="bat"
+
+# aws tunnel
+alias dbc="aws ssm start-session --profile verdigen-db --region ap-south-1 --target i-052cad54eb1ba8304 --document-name Verdigen-RDS-Tunnel"
+
+# android emulator (verdigen AVD; Qt needs xcb, the emulator has no wayland plugin)
+alias emu="QT_QPA_PLATFORM=xcb ANDROID_AVD_HOME=$HOME/.config/.android/avd ~/Android/Sdk/emulator/emulator -avd verdigen -gpu host -memory 2048 -no-snapshot-save"
+# Tablet emulators: galaxy-tab matches the Samsung SM-X620 screen (2880x1800, density 280)
+alias emu-tab='QT_QPA_PLATFORM=xcb ANDROID_AVD_HOME=$HOME/.config/.android/avd ~/Android/Sdk/emulator/emulator -avd galaxy-tab -gpu host -memory 2048 -no-snapshot-save'
+alias emu-pixel-tab='QT_QPA_PLATFORM=xcb ANDROID_AVD_HOME=$HOME/.config/.android/avd ~/Android/Sdk/emulator/emulator -avd pixel-tablet -gpu host -memory 2048 -no-snapshot-save'
+
+alias aws="ssh -i /home/anakin/Documents/work/verdigen/ssh_keys/websites-common-instance.pem ec2-user@ec2-3-110-115-237.ap-south-1.compute.amazonaws.com"

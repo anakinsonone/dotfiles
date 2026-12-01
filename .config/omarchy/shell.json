@@ -1,0 +1,83 @@
+{
+  "bar": {
+    "background": "glassy",
+    "centerAnchor": "anakin.clock",
+    "id": "anakin.bar",
+    "layout": {
+      "center": [],
+      "centerBegin": [],
+      "centerEnd": [],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        },
+        {
+          "id": "anakin.workspaces"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "anakin.stage"
+        },
+        {
+          "id": "anakin.glass"
+        },
+        {
+          "id": "anakin.notifications"
+        },
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "fan",
+          "type": "qml"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": []
+    },
+    "position": "top"
+  },
+  "idle": {
+    "lock": 1200,
+    "screensaver": 600
+  },
+  "plugins": [
+    {
+      "id": "io.voxtype.settings"
+    },
+    {
+      "id": "anakin.stage"
+    },
+    {
+      "id": "io.github.ofa14-prog.dynamic-island"
+    },
+    {
+      "id": "anakin.notifications"
+    },
+    {
+      "id": "anakin.glass"
+    }
+  ],
+  "version": 1
+}

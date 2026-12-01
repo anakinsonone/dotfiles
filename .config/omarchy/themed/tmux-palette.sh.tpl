@@ -1,0 +1,21 @@
+# tokyo-night-tmux palette from the current Omarchy theme. Rendered on every
+# theme switch; ~/.config/tmux/omarchy-tokyo-night.sh loads it in place of the
+# plugin's built-in colors.
+THEME[background]="{{ background }}"
+THEME[foreground]="{{ foreground }}"
+THEME[black]="{{ muted }}"
+THEME[white]="{{ bright_foreground }}"
+THEME[blue]="{{ accent }}"
+THEME[cyan]="{{ cyan }}"
+THEME[green]="{{ green }}"
+THEME[magenta]="{{ magenta }}"
+THEME[red]="{{ red }}"
+THEME[yellow]="{{ yellow }}"
+THEME[bblack]="{{ lighter_background }}"
+THEME[bblue]="{{ bright_blue }}"
+THEME[bcyan]="{{ bright_cyan }}"
+THEME[bgreen]="{{ bright_green }}"
+THEME[bmagenta]="{{ bright_magenta }}"
+THEME[bred]="{{ bright_red }}"
+THEME[bwhite]="{{ dark_foreground }}"
+THEME[byellow]="{{ bright_yellow }}"

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Recolor running Neovim (NvChad) instances with the Omarchy theme that was
+# just set. ~/.config/nvim/lua/themes/omarchy.lua builds the base46 theme from
+# the current colors.toml; this asks each open editor to rebuild and reload it.
+# Editors started later pick the change up on their own at startup.
+for socket in "${XDG_RUNTIME_DIR:-/run/user/$UID}"/nvim.*.0; do
+  [[ -S $socket ]] || continue
+  timeout 5 nvim --server "$socket" --remote-expr \
+    'luaeval("select(2, pcall(function() return require(\"configs.omarchy_theme\").reload() end))")' \
+    >/dev/null 2>&1 &
+done
+wait
+exit 0

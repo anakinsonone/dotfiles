@@ -1,0 +1,5 @@
+#!/bin/bash
+# Recolor the tokyo-night-tmux status bar in running tmux sessions with the
+# Omarchy theme that was just set (palette from themed/tmux-palette.sh.tpl).
+tmux list-sessions >/dev/null 2>&1 || exit 0
+tmux run-shell "$HOME/.config/tmux/omarchy-tokyo-night.sh" >/dev/null 2>&1 || true

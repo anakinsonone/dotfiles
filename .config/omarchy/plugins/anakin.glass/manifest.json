@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "anakin.glass",
+  "name": "Liquid Glass",
+  "version": "1.0.0",
+  "author": "anakin",
+  "description": "Toggle Liquid Glass for the shell and windows. Left click: everything; right click: per-part menu. Command: omarchy-liquid-glass",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml",
+    "service": "Service.qml"
+  },
+  "barWidget": {
+    "displayName": "Liquid Glass",
+    "description": "Toggle Liquid Glass",
+    "category": "Appearance",
+    "allowMultiple": false
+  }
+}

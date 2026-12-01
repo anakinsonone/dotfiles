@@ -1,2 +1,18 @@
 .config/tmux/plugins/
 *.vim
+
+# backups left behind by config edits
+*.bak
+*.bak.*
+*.clobbered.*
+
+# omarchy: wallpapers (large), third-party plugins, runtime state
+.config/omarchy/backgrounds/
+.config/omarchy/plugins/io.github.ofa14-prog.dynamic-island/
+.config/omarchy/plugins/io.voxtype.settings
+.config/omarchy/defaults/dictation.lock
+
+# hyprland: private ssh host config, links into /usr/share, old archive
+.config/hypr/.ssh/
+.config/hypr/shaders/
+.config/hypr/conf-archive-*/

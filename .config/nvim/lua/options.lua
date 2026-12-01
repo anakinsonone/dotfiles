@@ -1,20 +1,20 @@
-require("nvchad.options")
+require "nvchad.options"
 
 local api = vim.api
 local opt = vim.opt
 local autocmd = vim.api.nvim_create_autocmd
 
-vim.diagnostic.config({
-	float = {
-		border = "rounded",
-		source = true,
-	},
-	virtual_text = false,
-	signs = true,
-	underline = true,
-	update_in_insert = false,
-	severity_sort = true,
-})
+vim.diagnostic.config {
+  float = {
+    border = "rounded",
+    source = true,
+  },
+  virtual_text = false,
+  signs = true,
+  underline = true,
+  update_in_insert = false,
+  severity_sort = true,
+}
 
 opt.cursorlineopt = "both" -- to enable cursorline!
 opt.cursorline = true
@@ -27,7 +27,7 @@ opt.foldenable = false
 
 -- Reload buffer when file changes on disk
 opt.autoread = true
-api.nvim_command("autocmd CursorHold * checktime")
+api.nvim_command "autocmd CursorHold * checktime"
 
 -- Set line number by default
 opt.nu = true
@@ -46,7 +46,8 @@ opt.hlsearch = false
 opt.incsearch = true
 
 opt.scrolloff = 8
-opt.colorcolumn = "100"
+opt.colorcolumn = "120"
+opt.winborder = "rounded"
 
 -- list characters
 -- opt.list = true
@@ -54,9 +55,18 @@ opt.colorcolumn = "100"
 
 -- Highlight when yanking text
 autocmd("TextYankPost", {
-	desc = "Highlight when yanking (copying) text",
-	group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
-	callback = function()
-		vim.highlight.on_yank()
-	end,
+  desc = "Highlight when yanking (copying) text",
+  group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
+  callback = function()
+    vim.highlight.on_yank()
+  end,
+})
+
+vim.api.nvim_create_autocmd("BufDelete", {
+  callback = function()
+    local bufs = vim.t.bufs
+    if #bufs == 1 and vim.api.nvim_buf_get_name(bufs[1]) == "" then
+      vim.cmd "Nvdash"
+    end
+  end,
 })

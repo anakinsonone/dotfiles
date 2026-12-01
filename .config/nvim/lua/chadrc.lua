@@ -7,7 +7,7 @@ local M = {}
 local highlights = require("configs.highlights")
 
 M.base46 = {
-	theme = "tokyonight",
+	theme = "omarchy", -- lua/themes/omarchy.lua, built from the current Omarchy theme
 
 	hl_override = highlights.override,
 }

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "anakin.media",
+  "name": "Media Player",
+  "version": "1.0.0",
+  "author": "Anakin",
+  "description": "MPRIS now-playing widget with hover-expandable controls",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Media Player",
+    "description": "Shows playing media with hover-expandable controls, seekbar, and artwork",
+    "category": "Media",
+    "allowMultiple": false
+  },
+  "keepLoaded": true,
+  "omarchy": {
+    "clonedFrom": "omarchy.media"
+  }
+}

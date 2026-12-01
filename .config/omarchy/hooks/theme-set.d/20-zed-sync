@@ -1,0 +1,13 @@
+#!/bin/bash
+# Sync the current Omarchy theme into Zed, the way Omarchy does for VS Code.
+# ~/.config/omarchy/themed/zed.json.tpl is rendered into the current theme on
+# every switch; copy it into Zed's themes folder, which Zed watches and reloads.
+set -u
+
+SRC="$HOME/.local/state/omarchy/current/theme/zed.json"
+DEST_DIR="$HOME/.config/zed/themes"
+DEST="$DEST_DIR/omarchy.json"
+
+[[ -f $SRC ]] || exit 0
+mkdir -p "$DEST_DIR"
+cp "$SRC" "$DEST.tmp" && mv "$DEST.tmp" "$DEST"

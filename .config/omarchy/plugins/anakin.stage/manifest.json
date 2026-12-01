@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "anakin.stage",
+  "name": "Stage",
+  "version": "2.0.0",
+  "author": "anakin",
+  "description": "Stage Manager for Hyprland groups: a group's background tabs wait as tilted live previews on the left instead of a tab bar. Toggle with SUPER+Z, the bar icon, or: omarchy-shell anakin.stage toggle",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Stage.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Stage Manager",
+    "description": "Toggle Stage Manager",
+    "category": "Windows",
+    "allowMultiple": false
+  }
+}

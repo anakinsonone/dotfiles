@@ -1,0 +1,5 @@
+#!/bin/bash
+# A theme switch rewrites the terminals' theme files with Omarchy's own glass
+# opacity; put Liquid Glass's frosted opacity back (no-op when it is off).
+[[ -x $HOME/.local/bin/omarchy-liquid-glass ]] && "$HOME/.local/bin/omarchy-liquid-glass" frost
+exit 0

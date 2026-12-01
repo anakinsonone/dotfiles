@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "anakin.notifications",
+  "name": "Notification Center",
+  "version": "1.0.0",
+  "author": "anakin",
+  "description": "macOS-style Notification Center over Omarchy's notification history: a bell with an unread count and a sheet from the right edge. Toggle with SUPER+N, the bar icon, or: omarchy-shell anakin.notifications toggle",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "service": "Center.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Notification Center",
+    "description": "Open the Notification Center",
+    "category": "System",
+    "allowMultiple": false
+  }
+}
