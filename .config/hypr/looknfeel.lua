@@ -7,7 +7,23 @@ hl.config({
   decoration = {
     rounding = 5,
   },
+  -- Grouped windows get a brighter border than ordinary ones. With stage mode
+  -- on (anakin.stage) the tab bar is hidden, and nothing else tells a group's
+  -- front window from a window that is on its own. The theme sets these to the
+  -- ordinary border colours; an unfocused group stays brighter than an
+  -- ordinary focused window (#8d8d8d).
+  group = {
+    col = {
+      border_active = "rgba(ffffffff)",
+      border_inactive = "rgba(c8c8c8cc)",
+      border_locked_active = "rgba(ffffffff)",
+      border_locked_inactive = "rgba(c8c8c8cc)",
+    },
+  },
 })
+
+-- ...and a thicker one: 2px against the ordinary 1px.
+o.window({ group = true }, { border_size = 2 })
 
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
