@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "opaque",
     "centerAnchor": "anakin.clock",
     "id": "anakin.bar",
     "layout": {
