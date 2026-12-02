@@ -98,7 +98,7 @@ alias fanoff="printf '\x00' | sudo dd of=/sys/kernel/debug/ec/ec0/io bs=1 seek=1
 alias cat="bat"
 
 # aws tunnel
-alias dbc="aws ssm start-session --profile verdigen-db --region ap-south-1 --target i-052cad54eb1ba8304 --document-name Verdigen-RDS-Tunnel"
+alias dbc="command aws ssm start-session --profile verdigen-db --region ap-south-1 --target i-052cad54eb1ba8304 --document-name Verdigen-RDS-Tunnel"
 
 # android emulator (verdigen AVD; Qt needs xcb, the emulator has no wayland plugin)
 alias emu="QT_QPA_PLATFORM=xcb ANDROID_AVD_HOME=$HOME/.config/.android/avd ~/Android/Sdk/emulator/emulator -avd verdigen -gpu host -memory 2048 -no-snapshot-save"
