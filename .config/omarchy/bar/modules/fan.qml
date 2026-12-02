@@ -64,29 +64,15 @@ Item {
     font.family: root.bar ? root.bar.fontFamily : "monospace"
     font.pixelSize: 14
 
-    transform: Rotation {
-      id: spin
-      origin.x: icon.width / 2
-      origin.y: icon.height / 2
-      angle: 0
-    }
-
     Behavior on opacity {
       NumberAnimation { duration: 150 }
     }
   }
 
-  // Only the running fan spins; the crossed-out glyph parks upright.
-  NumberAnimation {
-    target: spin
-    property: "angle"
-    from: 0
-    to: 360
-    duration: 2500
-    loops: Animation.Infinite
-    running: root.fanState === "on"
-    onRunningChanged: if (!running) spin.angle = 0
-  }
+  // The running fan used to spin without end. That redrew the whole bar on
+  // every frame of every monitor, and made Hyprland recomposite (and, with
+  // Liquid Glass, re-blur) at the full refresh rate for as long as the fan was
+  // on. The glyph and its opacity show the state instead.
 
   MouseArea {
     id: mouse
