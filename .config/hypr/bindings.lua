@@ -39,7 +39,7 @@ o.bind("SUPER + SHIFT + J", "Move window out of group", hl.dsp.window.move({ out
 -- Dictation keys from before Alt + Space and Right Alt became the defaults.
 -- Remove these lines to give the keys back to applications.
 if o.dictation_installed and o.dictation_installed() then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.rebind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
   o.bind_hold("F9", "Start dictation (push-to-talk)", "omarchy-dictation start", "Stop dictation (push-to-talk)", "omarchy-dictation stop")
 end
 
@@ -59,3 +59,12 @@ o.bind("SUPER + CTRL + ALT + G", "Liquid Glass: toggle windows", "$HOME/.local/b
 for index = 6, 9 do
   o.bind("SUPER + ALT + code:" .. tostring(index + 9), "Switch to group window " .. index, hl.dsp.group.active({ index = index }))
 end
+
+-- Omarchy 4.6 added second keys for the theme and background menus. They stay
+-- on SUPER + SHIFT + CTRL + SPACE and SUPER + CTRL + SPACE; the extras go, and
+-- SUPER + CTRL + T opens Activity (btop) again as it did before, as its only
+-- key.
+o.rebind("SUPER + CTRL + W", "Network", { panel = "omarchy.network" }) -- default: Background switcher
+hl.unbind("SUPER + CTRL + N") -- default: Network
+hl.unbind("SUPER + SHIFT + T") -- default: Activity
+o.rebind("SUPER + CTRL + T", "Activity", { tui = "btop" }) -- default: Theme menu
