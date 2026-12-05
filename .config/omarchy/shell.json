@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "glassy",
     "centerAnchor": "anakin.clock",
     "id": "anakin.bar",
     "layout": {
@@ -41,6 +41,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -57,6 +60,9 @@
       "tray": []
     },
     "position": "top"
+  },
+  "dock": {
+    "visibility": "off"
   },
   "idle": {
     "lock": 1200,

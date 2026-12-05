@@ -1,6 +1,24 @@
 {
   "language": "ja",
   "appearance": "theme",
-  "glass": false,
-  "ambient": false
+  "glass": true,
+  "ambient": false,
+  "cities": [
+    {
+      "name": "Tokyo",
+      "zone": "Asia/Tokyo"
+    },
+    {
+      "name": "Dubai",
+      "zone": "Asia/Dubai"
+    },
+    {
+      "name": "Riyadh",
+      "zone": "Asia/Riyadh"
+    },
+    {
+      "name": "Shanghai",
+      "zone": "Asia/Shanghai"
+    }
+  ]
 }

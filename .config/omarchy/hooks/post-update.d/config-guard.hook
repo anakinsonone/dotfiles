@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Report what the update changed underneath my own config (new default
+# keybindings, migrations, stale plugin clones). Report only.
+"$HOME/.local/bin/omarchy-config-guard" check
