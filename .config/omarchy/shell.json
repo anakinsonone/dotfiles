@@ -1,10 +1,54 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "none",
     "centerAnchor": "anakin.clock",
     "id": "anakin.bar",
     "layout": {
-      "center": [],
+      "center": [
+        {
+          "id": "omarchy.indicators",
+          "alwaysShow": true
+        },
+        {
+          "id": "anakin.media"
+        },
+        {
+          "format": "ddd d MMM HH:mm",
+          "formatAlt": "yyyy'年'M'月'd'日'(ddd)",
+          "id": "anakin.clock",
+          "verticalFormat": "HH\n—\nmm"
+        },
+        {
+          "cities": [
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "lat": 25.07725,
+              "lon": 55.30927,
+              "name": "Dubai",
+              "region": "AE",
+              "zone": "Asia/Dubai"
+            },
+            {
+              "lat": 24.68773,
+              "lon": 46.72185,
+              "name": "Riyadh",
+              "region": "Riyadh Region, SA",
+              "zone": "Asia/Riyadh"
+            }
+          ],
+          "id": "omarchy.elsewhen",
+          "units": "C"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        }
+      ],
       "centerBegin": [],
       "centerEnd": [],
       "left": [
@@ -74,9 +118,6 @@
     },
     {
       "id": "anakin.stage"
-    },
-    {
-      "id": "io.github.ofa14-prog.dynamic-island"
     },
     {
       "id": "anakin.notifications"
