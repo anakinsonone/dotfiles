@@ -67,9 +67,6 @@
           "id": "anakin.stage"
         },
         {
-          "id": "anakin.glass"
-        },
-        {
           "id": "anakin.notifications"
         },
         {
@@ -121,9 +118,6 @@
     },
     {
       "id": "anakin.notifications"
-    },
-    {
-      "id": "anakin.glass"
     }
   ],
   "version": 1

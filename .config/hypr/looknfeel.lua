@@ -42,5 +42,5 @@ hl.animation({ leaf = "fadeOut", enabled = true, speed = 1.5, bezier = "easeInCu
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2.5, bezier = "easeOutQuint", style = "slide" })
 
 -- Notification Center (anakin.notifications) animates itself: no compositor
--- fade. Its blur comes with Liquid Glass (omarchy-liquid-glass).
+-- fade.
 hl.layer_rule({ match = { namespace = "^anakin-notification-center$" }, no_anim = true, animation = "none" })

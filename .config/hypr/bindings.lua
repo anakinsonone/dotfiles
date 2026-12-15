@@ -49,11 +49,6 @@ o.bind("SUPER + Z", "Toggle Stage Manager", "omarchy-shell anakin.stage toggle")
 -- Notification Center (anakin.notifications shell plugin).
 o.bind("SUPER + N", "Notification Center", "omarchy-shell anakin.notifications toggle")
 
--- Liquid Glass (omarchy-liquid-glass). SUPER+SHIFT+G and SUPER+ALT+G are taken
--- by Omarchy (Signal, move out of group), so these sit on SUPER+CTRL.
-o.bind("SUPER + CTRL + G", "Liquid Glass: toggle everything", "$HOME/.local/bin/omarchy-liquid-glass toggle all")
-o.bind("SUPER + CTRL + SHIFT + G", "Liquid Glass: toggle shell", "$HOME/.local/bin/omarchy-liquid-glass toggle shell")
-o.bind("SUPER + CTRL + ALT + G", "Liquid Glass: toggle windows", "$HOME/.local/bin/omarchy-liquid-glass toggle windows")
 -- Omarchy binds SUPER + ALT + 1..5 to "switch to group window N"; the Stage
 -- number badges go higher, so cover 6..9 too.
 for index = 6, 9 do
