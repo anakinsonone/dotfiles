@@ -42,9 +42,20 @@ hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 
 -- built-in display
 hl.monitor({ output = "eDP-1", mode = "1920x1080@60.01", position = "0x0", scale = 1 })
--- mine
--- hl.monitor({ output = "HDMI-A-2", mode = "2560x1440@100.00", position = "auto-center-up", scale = 1 })
--- akola
-hl.monitor({ output = "HDMI-A-2", mode = "1920x1080@100.00", position = "auto-center-up", scale = 0.95 })
--- dhomane
--- hl.monitor({ output = "HDMI-A-2", mode = "2560x1080@60.00", position = "auto-center-up", scale = 1 })
+
+-- External displays, each matched by what it is rather than the port it is
+-- plugged into, so all of these stay active and the right one applies itself.
+-- Find a new display's description with: hyprctl monitors
+
+-- Any external display without a rule of its own below.
+hl.monitor({ output = "", mode = "preferred", position = "auto-center-up", scale = 1 })
+
+-- mine: BenQ GW2790Q. Over HDMI it only offers 1440p at 60 Hz, which Hyprland
+-- falls back to; the 100 is there for a link that can carry it.
+hl.monitor({ output = "desc:BNQ BenQ GW2790Q ET1CS00070087", mode = "2560x1440@100.00", position = "auto-center-up", scale = 1 })
+
+-- akola: BenQ GW2490
+hl.monitor({ output = "desc:BNQ BenQ GW2490 62R0020401Q", mode = "1920x1080@100.00", position = "auto-center-up", scale = 0.95 })
+
+-- dhomane: put the display's description in and uncomment.
+-- hl.monitor({ output = "desc:<make model serial>", mode = "2560x1080@60.00", position = "auto-center-up", scale = 1 })

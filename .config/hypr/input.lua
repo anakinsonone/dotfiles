@@ -20,4 +20,4 @@ o.window("(Alacritty|kitty|foot)", { scroll_touchpad = 1.5 })
 o.window("com.mitchellh.ghostty", { scroll_touchpad = 0.2 })
 
 -- The Logitech G402 alone: slower pointer (libinput offset, -1 to 1, 0 = default).
-hl.device({ name = "logitech-gaming-mouse-g402", sensitivity = -0.9 })
+hl.device({ name = "logitech-gaming-mouse-g402", sensitivity = -0.5 })
