@@ -1,13 +1,13 @@
 {
   "bar": {
-    "background": "none",
+    "background": "glassy",
     "centerAnchor": "anakin.clock",
     "id": "anakin.bar",
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators",
-          "alwaysShow": true
+          "alwaysShow": true,
+          "id": "omarchy.indicators"
         },
         {
           "id": "anakin.media"
@@ -74,6 +74,9 @@
         },
         {
           "id": "omarchy.agents"
+        },
+        {
+          "id": "anakin.updates"
         },
         {
           "id": "omarchy.bluetooth"

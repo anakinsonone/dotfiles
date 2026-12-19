@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "anakin.updates",
+  "name": "Package Updates",
+  "version": "1.0.0",
+  "author": "anakin",
+  "description": "Counts packages waiting to be updated (pacman and AUR), checked hourly. Click for the list, right click to check now.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": { "displayName": "Package Updates", "description": "How many packages have updates waiting", "category": "System", "allowMultiple": false, "defaultSection": "right" }
+}

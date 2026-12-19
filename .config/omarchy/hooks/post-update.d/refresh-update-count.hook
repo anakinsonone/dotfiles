@@ -1,0 +1,4 @@
+#!/bin/bash
+
+# Recount waiting packages on the bar (anakin.updates) once an update finishes.
+omarchy-shell anakin.updates refresh >/dev/null 2>&1 || true

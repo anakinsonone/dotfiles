@@ -1,0 +1,13 @@
+{
+  "tooltip.count": { "one": "%1 package to update", "other": "%1 packages to update" },
+  "tooltip.none": "Packages are up to date",
+  "tooltip.checking": "Checking for package updates…",
+  "tooltip.failed": "Couldn't check for package updates",
+  "card.title": { "one": "%1 package to update", "other": "%1 packages to update" },
+  "card.none": "Everything is up to date",
+  "card.failed": "The last check failed; showing what was found before.",
+  "card.more": { "one": "and %1 more", "other": "and %1 more" },
+  "card.checked": "Checked at %1",
+  "card.update": "Update now",
+  "card.refresh": "Check again"
+}
