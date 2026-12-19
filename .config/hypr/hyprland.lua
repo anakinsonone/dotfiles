@@ -41,3 +41,6 @@ hl.env("NVD_BACKEND", "egl")
 hl.env("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
 
 hl.env("GPG_TTY", "$(tty)")
+
+-- Ponder opens as a small floating window in the middle of the screen.
+o.window("^ponder$", { float = true, center = true, size = { 620, 760 } })

@@ -63,3 +63,7 @@ o.rebind("SUPER + CTRL + W", "Network", { panel = "omarchy.network" }) -- defaul
 hl.unbind("SUPER + CTRL + N") -- default: Network
 hl.unbind("SUPER + SHIFT + T") -- default: Activity
 o.rebind("SUPER + CTRL + T", "Activity", { tui = "btop" }) -- default: Theme menu
+
+-- Ponder: a small chat window for asking the default agent about this machine.
+-- Pressing the key again puts the window away; SUPER + P was free.
+o.bind("SUPER + P", "Ponder", { launch = "ponder" })
